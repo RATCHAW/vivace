@@ -1,6 +1,6 @@
 services:
   db:
-    image: postgres:18-alpine@sha256:d3e1620b530c944afa6e887d22eb899824da68e19c52024bf98f5220c88a65b2
+    image: postgres:19-alpine@sha256:cac45fb483caee3668946088a1c0532db89d5285c28dbfeac889b4068296e06f
     environment:
       POSTGRES_USER: app
       POSTGRES_PASSWORD: app
@@ -29,7 +29,7 @@ services:
   # does. `tmpfs` because none of it is worth surviving a reboot.
   db-e2e:
     profiles: ["e2e"]
-    image: postgres:18-alpine@sha256:d3e1620b530c944afa6e887d22eb899824da68e19c52024bf98f5220c88a65b2
+    image: postgres:19-alpine@sha256:cac45fb483caee3668946088a1c0532db89d5285c28dbfeac889b4068296e06f
     environment:
       POSTGRES_USER: app
       POSTGRES_PASSWORD: app
@@ -62,7 +62,7 @@ services:
   # into by hand should still know who you are tomorrow.
   db-dev-fake:
     profiles: ["dev-fake"]
-    image: postgres:18-alpine@sha256:d3e1620b530c944afa6e887d22eb899824da68e19c52024bf98f5220c88a65b2
+    image: postgres:19-alpine@sha256:cac45fb483caee3668946088a1c0532db89d5285c28dbfeac889b4068296e06f
     environment:
       POSTGRES_USER: app
       POSTGRES_PASSWORD: app
