@@ -20,6 +20,10 @@ export const fr: Translated<Dictionary> = {
       "Une réponse du coach Vivace qui planifie la sortie longue du dimanche, à côté d’un replay de course montrant tracé, distance et allure.",
   },
 
+  maintenance: {
+    banner: "Vivace est en maintenance. On revient bientôt.",
+  },
+
   header: {
     backToTop: "Vivace — accueil",
     film: "Replays de course",

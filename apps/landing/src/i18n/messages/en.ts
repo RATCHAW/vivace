@@ -19,6 +19,10 @@ export const en = {
       "A Vivace coach reply planning Sunday’s long run, beside a run replay showing the route, distance and pace.",
   },
 
+  maintenance: {
+    banner: "Vivace is down for maintenance. We'll be back soon.",
+  },
+
   header: {
     backToTop: "Vivace — home",
     film: "Run replays",

@@ -195,6 +195,7 @@ services:
       args:
         # Baked into the bundle at build time — where "Connect Strava" goes
         NEXT_PUBLIC_APP_URL: http://localhost:8080
+        NEXT_PUBLIC_MAINTENANCE: ${NEXT_PUBLIC_MAINTENANCE:-}
         NEXT_PUBLIC_POSTHOG_KEY: ${NEXT_PUBLIC_POSTHOG_KEY:-}
         NEXT_PUBLIC_POSTHOG_HOST: ${NEXT_PUBLIC_POSTHOG_HOST:-}
         NEXT_PUBLIC_POSTHOG_UI_HOST: ${NEXT_PUBLIC_POSTHOG_UI_HOST:-}
