@@ -265,6 +265,15 @@ app.use(
   }),
 );
 
+app.use("/api/*", async (c, next) => {
+  if (process.env.MAINTENANCE_MODE === "true") {
+    c.header("Retry-After", "3600");
+    return c.json({ error: "Vivace is down for maintenance" }, 503);
+  }
+
+  await next();
+});
+
 // better-auth owns its own routes (and its own OpenAPI document — see the
 // openAPI() plugin in auth.ts), so they are mounted rather than described here.
 app.on(["GET", "POST"], "/api/auth/*", (c) => auth.handler(c.req.raw));

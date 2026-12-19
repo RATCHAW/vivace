@@ -137,6 +137,7 @@ services:
       BETTER_AUTH_URL: http://localhost:3000
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:-}
       WEB_ORIGIN: http://localhost:8080
+      MAINTENANCE_MODE: ${MAINTENANCE_MODE:-}
       STRAVA_CLIENT_ID: ${STRAVA_CLIENT_ID:-}
       STRAVA_CLIENT_SECRET: ${STRAVA_CLIENT_SECRET:-}
       # Unset just means the coach answers 503; the rest of the app is fine.
