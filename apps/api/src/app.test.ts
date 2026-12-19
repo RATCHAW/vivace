@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, it } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
 process.env.BETTER_AUTH_SECRET ??= "test-secret-not-for-production";
 process.env.DATABASE_URL ??= "postgres://app:app@localhost:5433/app";
@@ -24,6 +24,43 @@ describe("api", () => {
   it("rejects /api/me/strava without a session", async () => {
     const res = await app.request("/api/me/strava");
     expect(res.status).toBe(401);
+  });
+
+  describe("maintenance mode", () => {
+    afterEach(() => {
+      vi.unstubAllEnvs();
+    });
+
+    it("keeps /health available during maintenance", async () => {
+      vi.stubEnv("MAINTENANCE_MODE", "true");
+
+      const res = await app.request("/health");
+      expect(res.status).toBe(200);
+      expect(await res.json()).toEqual({ status: "ok" });
+    });
+
+    it.each([
+      ["GET", "/api/auth/get-session"],
+      ["GET", "/api/me/strava"],
+      ["POST", "/api/strava/webhook"],
+    ])("blocks %s %s during maintenance", async (method, path) => {
+      vi.stubEnv("MAINTENANCE_MODE", "true");
+
+      const res = await app.request(path, { method });
+      expect(res.status).toBe(503);
+      expect(res.headers.get("Retry-After")).toBe("3600");
+      expect(await res.json()).toEqual({
+        error: "Vivace is down for maintenance",
+      });
+    });
+
+    it("serves the session endpoint when maintenance mode is unset", async () => {
+      vi.stubEnv("MAINTENANCE_MODE", undefined);
+
+      const res = await app.request("/api/auth/get-session");
+      expect(res.status).toBe(200);
+      expect(await res.json()).toBeNull();
+    });
   });
 
   it("stamps every response with a request id, echoing an inbound one", async () => {

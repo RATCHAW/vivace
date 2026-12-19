@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { Analytics } from "@/components/analytics";
+import { MaintenanceBanner } from "@/components/maintenance-banner";
 import { StructuredData } from "@/components/structured-data";
 import { getDictionary } from "@/i18n/dictionaries";
 import { isLocale, LOCALES, type Locale } from "@/i18n/config";
 import { createPageMetadata, homePagePaths } from "@/lib/metadata";
+import { maintenance } from "@/lib/site";
 import { siteStructuredData } from "@/lib/structured-data";
 import "../../styles.css";
 
@@ -63,6 +65,9 @@ export default async function LocaleLayout({
   return (
     <html lang={locale}>
       <body>
+        {maintenance && (
+          <MaintenanceBanner copy={getDictionary(locale).maintenance} />
+        )}
         {/* Site-wide only. What is specific to a document — the product, the
             FAQ — is emitted by that document, not from here. */}
         <StructuredData data={siteStructuredData()} />

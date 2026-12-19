@@ -58,6 +58,12 @@ export const fr: Translated<Messages> = {
     body: "Le lien est peut-être périmé, ou l’adresse comporte une faute de frappe. Tout ce que fait Vivace se trouve derrière l’un de ces boutons.",
   },
 
+  maintenance: {
+    eyebrow: "Maintenance",
+    title: "On revient bientôt.",
+    body: "Vivace est en maintenance. Merci de votre patience.",
+  },
+
   theme: {
     switchToLight: "Passer au thème clair",
     switchToDark: "Passer au thème sombre",

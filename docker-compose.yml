@@ -137,6 +137,7 @@ services:
       BETTER_AUTH_URL: http://localhost:3000
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:-}
       WEB_ORIGIN: http://localhost:8080
+      MAINTENANCE_MODE: ${MAINTENANCE_MODE:-}
       STRAVA_CLIENT_ID: ${STRAVA_CLIENT_ID:-}
       STRAVA_CLIENT_SECRET: ${STRAVA_CLIENT_SECRET:-}
       # Unset just means the coach answers 503; the rest of the app is fine.
@@ -174,6 +175,7 @@ services:
         # Inlined into the bundle at build time, not read at runtime
         # Where the app footer's about/privacy/terms links go
         VITE_SITE_URL: http://localhost:3001
+        VITE_MAINTENANCE: ${VITE_MAINTENANCE:-}
         VITE_POSTHOG_KEY: ${VITE_POSTHOG_KEY:-}
         VITE_POSTHOG_HOST: ${VITE_POSTHOG_HOST:-}
         VITE_POSTHOG_UI_HOST: ${VITE_POSTHOG_UI_HOST:-}
@@ -193,6 +195,7 @@ services:
       args:
         # Baked into the bundle at build time — where "Connect Strava" goes
         NEXT_PUBLIC_APP_URL: http://localhost:8080
+        NEXT_PUBLIC_MAINTENANCE: ${NEXT_PUBLIC_MAINTENANCE:-}
         NEXT_PUBLIC_POSTHOG_KEY: ${NEXT_PUBLIC_POSTHOG_KEY:-}
         NEXT_PUBLIC_POSTHOG_HOST: ${NEXT_PUBLIC_POSTHOG_HOST:-}
         NEXT_PUBLIC_POSTHOG_UI_HOST: ${NEXT_PUBLIC_POSTHOG_UI_HOST:-}

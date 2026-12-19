@@ -15,6 +15,8 @@ const appUrl = (
   process.env.NEXT_PUBLIC_APP_URL || "http://localhost:5173"
 ).replace(/\/$/, "");
 
+export const maintenance = process.env.NEXT_PUBLIC_MAINTENANCE === "true";
+
 /**
  * Strava is the only way in — the app redirects straight to OAuth from here.
  *
