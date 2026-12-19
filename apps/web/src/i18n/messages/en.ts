@@ -50,6 +50,12 @@ export const en = {
     body: "The link may be out of date, or the address may have a typo in it. Everything Vivace has is behind one of these.",
   },
 
+  maintenance: {
+    eyebrow: "Maintenance",
+    title: "We'll be back soon.",
+    body: "Vivace is down for maintenance. Thanks for your patience.",
+  },
+
   theme: {
     switchToLight: "Switch to light theme",
     switchToDark: "Switch to dark theme",

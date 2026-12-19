@@ -7,17 +7,21 @@ import { App } from "./App";
 import { ErrorBoundary } from "@/components/error-boundary";
 import { Toaster } from "@/components/ui/sonner";
 import { installClientLogging } from "@/lib/logger";
+import { MAINTENANCE } from "@/lib/maintenance";
 import { initPostHog } from "@/lib/posthog";
 import { queryClient } from "@/lib/query-client";
 import { installStaleChunkReload } from "@/lib/stale-chunk";
 import { currentLocale } from "@/i18n";
+import { Maintenance } from "@/pages/Maintenance";
 import "./styles.css";
 
 // Before the first render, so a crash on the way up is still reported — and so
 // the first pageview is captured rather than missed.
-initPostHog();
-installClientLogging();
-installStaleChunkReload();
+if (!MAINTENANCE) {
+  initPostHog();
+  installClientLogging();
+  installStaleChunkReload();
+}
 
 // i18next initialises synchronously on import, so by here the language is
 // already resolved — `index.html` ships `lang="en"` and this is what corrects
@@ -30,7 +34,7 @@ createRoot(document.getElementById("root")!).render(
       <QueryClientProvider client={queryClient}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <BrowserRouter>
-            <App />
+            {MAINTENANCE ? <Maintenance /> : <App />}
             <Toaster />
           </BrowserRouter>
         </ThemeProvider>
