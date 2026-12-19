@@ -453,6 +453,19 @@ its own. It has no session, no API client and no generated code: it never talks 
 - **`src/styles.css` mirrors `apps/web/src/styles.css`** and
   [`apps/web/DESIGN.md`](./apps/web/DESIGN.md); keep the two in step.
 
+## Maintenance mode
+
+Set each variable to `true` to enable maintenance mode on its deployment.
+
+- `VITE_MAINTENANCE` shows the maintenance page on every web app route.
+- `NEXT_PUBLIC_MAINTENANCE` shows a banner on the landing site.
+- `MAINTENANCE_MODE` is read by the API at runtime. It returns HTTP 503 for API
+  requests and keeps `/health` available.
+
+The web app and landing site read their variables at build time. Redeploy each
+site after changing its variable. On Vercel, set the variable in the project
+settings before you redeploy.
+
 ## Logging
 
 Every log line is JSON on stdout, written through pino
