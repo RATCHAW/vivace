@@ -25,7 +25,7 @@
     "@repo/strava-api": "workspace:*",
     "@repo/video": "workspace:*",
     "ai": "^7.0.159",
-    "better-auth": "1.7.15",
+    "better-auth": "1.7.16",
     "dotenv": "^16.6.1",
     "drizzle-orm": "^0.45.4",
     "hono": "^4.13.16",
